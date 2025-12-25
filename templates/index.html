@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Get In Touch{% endblock %}
+
+{% block content %}
+<div class="contact-wrapper">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="contact-header text-center mb-5">
+                <div class="icon-wrapper mb-4">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+                <h1 class="display-4 fw-bold mb-3">Get In Touch</h1>
+                <p class="lead text-muted">Have a question or want to work together? We'd love to hear from you!</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-triangle' if category == 'warning' else 'info-circle' }} me-2"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="contact-form-card">
+                <form id="contactForm" action="{{ url_for('contact') }}" method="POST" novalidate>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="name" 
+                                    name="name" 
+                                    placeholder="Your Name"
+                                    required
+                                    minlength="2"
+                                    maxlength="100"
+                                >
+                                <label for="name">
+                                    <i class="fas fa-user me-2"></i>Your Name
+                                </label>
+                                <div class="invalid-feedback">
+                                    Please enter your name (2-100 characters).
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input 
+                                    type="email" 
+                                    class="form-control" 
+                                    id="email" 
+                                    name="email" 
+                                    placeholder="name@example.com"
+                                    required
+                                >
+                                <label for="email">
+                                    <i class="fas fa-envelope me-2"></i>Email Address
+                                </label>
+                                <div class="invalid-feedback">
+                                    Please enter a valid email address.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="subject" 
+                                    name="subject" 
+                                    placeholder="Subject"
+                                    required
+                                    minlength="3"
+                                    maxlength="200"
+                                >
+                                <label for="subject">
+                                    <i class="fas fa-tag me-2"></i>Subject
+                                </label>
+                                <div class="invalid-feedback">
+                                    Please enter a subject (3-200 characters).
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <textarea 
+                                    class="form-control message-textarea" 
+                                    id="message" 
+                                    name="message" 
+                                    placeholder="Your message"
+                                    required
+                                    minlength="10"
+                                    maxlength="2000"
+                                ></textarea>
+                                <label for="message">
+                                    <i class="fas fa-comment-dots me-2"></i>Your Message
+                                </label>
+                                <div class="invalid-feedback">
+                                    Please enter your message (10-2000 characters).
+                                </div>
+                                <div class="form-text" id="charCount">0 / 2000 characters</div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary btn-lg w-100 submit-btn">
+                                <i class="fas fa-paper-plane me-2"></i>
+                                <span class="btn-text">Send Message</span>
+                                <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="contact-info mt-5">
+                <div class="row g-4 text-center">
+                    <div class="col-md-4">
+                        <div class="info-card">
+                            <i class="fas fa-map-marker-alt mb-3"></i>
+                            <h5>Visit Us</h5>
+                            <p class="text-muted">123 Business Street<br>City, State 12345</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="info-card">
+                            <i class="fas fa-phone-alt mb-3"></i>
+                            <h5>Call Us</h5>
+                            <p class="text-muted">+1 (555) 123-4567<br>Mon-Fri 9am-6pm</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="info-card">
+                            <i class="fas fa-envelope mb-3"></i>
+                            <h5>Email Us</h5>
+                            <p class="text-muted">info@example.com<br>support@example.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center py-4 mt-5">
+    <p class="text-muted mb-0">
+        <i class="fas fa-heart text-danger"></i> Made with Flask & Bootstrap
+    </p>
+</footer>
+{% endblock %}
